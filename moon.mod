@@ -1,6 +1,6 @@
 name = "gmlewis/image"
 
-version = "0.17.22"
+version = "0.17.23"
 
 import {
   "gmlewis/flate@0.37.0",
