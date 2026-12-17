@@ -1,0 +1,52 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "gmlewis/image/gif"
+
+import {
+  "gmlewis/image",
+  "gmlewis/image/color",
+  "gmlewis/io",
+}
+
+// Values
+pub fn build_palette(Array[@color.RGBA], Int32, reserve_transparent? : Bool) -> (@color.Palette, Int32)
+
+pub fn decode(&@io.Reader) -> (&@image.Image, @io.IOError?)
+
+pub fn decode_all(&@io.Reader) -> (GIF, @io.IOError?)
+
+pub fn decode_config(&@io.Reader) -> (@image.Config, @io.IOError?)
+
+pub fn diff_frame(@image.Paletted, @image.Paletted, Byte, mask_rect? : @image.Rectangle) -> @image.Paletted
+
+pub let disposal_background : Byte
+
+pub let disposal_none : Byte
+
+pub let disposal_previous : Byte
+
+pub fn encode(&@io.Writer, &@image.Image, o? : Options) -> @io.IOError?
+
+pub fn encode_all(&@io.Writer, GIF) -> @io.IOError?
+
+pub fn quantize_rgba(@image.RGBA, @color.Palette, transparent_index? : Int32) -> @image.Paletted
+
+// Errors
+
+// Types and methods
+pub(all) struct GIF {
+  image : Array[@image.Paletted]
+  delay : Array[Int32]
+  loop_count : Int32
+  disposal : Array[Byte]
+  config : @image.Config
+  background_index : Byte
+}
+
+pub(all) struct Options {
+  num_colors : Int32
+}
+pub fn Options::new(num_colors? : Int32) -> Self
+
+// Type aliases
+
+// Traits
